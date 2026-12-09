@@ -1,6 +1,15 @@
 {
   "name": "@rineex/finance",
   "version": "0.1.0",
+  "keywords": [
+    "finance",
+    "payments",
+    "payment-reconciliation",
+    "transaction-reporting",
+    "settlement-reconciliation",
+    "pep",
+    "typescript"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rineex/finance.git",
