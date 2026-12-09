@@ -31,4 +31,4 @@ jobs:
           fi
       - run: npm ci
       - run: npm test
-      - run: npm publish --workspace @rineex/finance --access public
+      - run: npx --no-install nx release publish --access public

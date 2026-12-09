@@ -1,5 +1,17 @@
 {
   "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "release": {
+    "projects": ["@rineex/finance"],
+    "releaseTag": {
+      "pattern": "v{version}"
+    },
+    "git": {
+      "push": false
+    },
+    "changelog": {
+      "workspaceChangelog": false
+    }
+  },
   "targetDefaults": {
     "build": {
       "cache": true,

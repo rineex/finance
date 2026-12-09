@@ -19,13 +19,21 @@ The package is ESM and includes TypeScript declarations. Install the generated t
 
 ## Release
 
-CI checks pull requests and pushes to `main`. To release, commit a stable version in
-`packages/typescript/package.json` and the lockfile, then push a matching Git tag
-such as `v0.1.0` from that commit. The publish workflow builds and tests the
-tagged checkout before publishing directly to npm using GitHub Actions OIDC.
-The GitHub repository is private and the npm package is public. npm supports
-trusted publishing from private repositories and omits provenance attestations
-for those releases. The package metadata retains the repository URL for npm's
+CI checks pull requests and pushes to `main`. From a clean, up-to-date `main`,
+use Nx Release to preview and prepare a stable release:
+
+```sh
+npx nx release patch --skip-publish --dry-run
+npx nx release patch --skip-publish
+# Replace v0.1.2 with the tag reported by Nx.
+git push --atomic origin main v0.1.2
+```
+
+Nx updates the package manifest and lockfile, creates the release commit, and
+tags it as `v<version>`. The tag triggers the GitHub workflow, which builds and
+tests the tagged checkout before running `nx release publish` with npm OIDC.
+The npm package is public. GitHub repository visibility is configured
+independently. The package metadata retains the repository URL for npm's
 trusted publisher validation.
 
 After the initial package exists and `publish.yml` is on GitHub, configure
