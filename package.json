@@ -1,0 +1,15 @@
+{
+  "name": "rineex-finance",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "nx run-many -t build",
+    "test": "nx run-many -t test"
+  },
+  "devDependencies": {
+    "nx": "23.2.1",
+    "typescript": "5.9.3"
+  }
+}
